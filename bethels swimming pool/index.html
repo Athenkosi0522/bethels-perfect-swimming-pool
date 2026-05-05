@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Bethel Perfect Swimming & Building Pools | Port Elizabeth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --deep:    #06131f;
+  --navy:    #0b2033;
+  --azure:   #0070a8;
+  --sky:     #00a8cc;
+  --aqua:    #6dd5ed;
+  --gold:    #b8912e;
+  --gold-lt: #d4ab52;
+  --white:   #ffffff;
+  --off:     #f0f5f9;
+  --text:    #162534;
+  --muted:   #587488;
+  --glass:   rgba(255,255,255,0.06);
+}
+
+/* ── RESET ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none}
+
+/* ══════════════════════════════════
+   TOP BAR
+══════════════════════════════════ */
+.topbar{
+  background:var(--deep);
+  display:flex;align-items:center;justify-content:flex-end;
+  padding:8px 5%;gap:16px;flex-wrap:wrap;
+}
+.topbar a{
+  color:rgba(255,255,255,.5);font-size:12px;font-weight:400;
+  display:flex;align-items:center;gap:6px;transition:color .2s;
+}
+.topbar a:hover{color:var(--aqua)}
+.topbar a span{font-size:13px}
+
+/* ══════════════════════════════════
+   NAV
+══════════════════════════════════ */
+#nav{
+  position:sticky;top:0;z-index:900;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:2px solid var(--azure);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:64px;
+  box-shadow:0 2px 30px rgba(0,112,168,.08);
+}
+.logo-block{display:flex;align-items:center;gap:12px}
+.logo-icon{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,var(--azure),var(--sky));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.logo-text-top{
+  font-family:'Playfair Display',serif;font-size:15px;font-weight:700;
+  color:var(--deep);letter-spacing:.5px;
+}
+.logo-text-top b{color:var(--azure)}
+.logo-text-sub{font-size:9px;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;margin-top:1px}
+
+.nav-links{display:flex;list-style:none;gap:4px;align-items:center}
+.nav-links a{
+  color:var(--muted);font-size:13px;font-weight:500;
+  padding:8px 14px;border-radius:6px;transition:color .2s,background .2s;
+}
+.nav-links a:hover{color:var(--azure);background:rgba(0,112,168,.07)}
+
+.nav-cta{
+  display:flex;align-items:center;gap:10px;
+  background:var(--deep);color:#fff;
+  padding:10px 18px;border-radius:8px;
+  font-size:13px;font-weight:600;
+  transition:background .2s,transform .2s;
+  white-space:nowrap;
+}
+.nav-cta:hover{background:var(--azure);transform:translateY(-1px)}
+.nav-cta .arrow{
+  width:20px;height:20px;border-radius:50%;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;font-size:10px;
+}
+
+.ham{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;padding:8px;border-radius:6px;
+  background:transparent;border:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.ham span{width:24px;height:2px;background:var(--deep);border-radius:2px;transition:.3s;display:block}
+.ham.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.ham.active span:nth-child(2){opacity:0}
+.ham.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mobile nav drawer */
+.nav-drawer{
+  display:none;position:fixed;top:64px;left:0;right:0;bottom:0;
+  background:#fff;z-index:800;
+  flex-direction:column;padding:24px 6%;
+  overflow-y:auto;
+  border-top:1px solid rgba(0,112,168,.1);
+}
+.nav-drawer.open{display:flex}
+.nav-drawer li{list-style:none;border-bottom:1px solid rgba(0,112,168,.08)}
+.nav-drawer a{
+  display:block;padding:16px 0;
+  font-size:17px;font-weight:500;color:var(--text);
+  transition:color .2s;
+}
+.nav-drawer a:hover{color:var(--azure)}
+.nav-drawer .drawer-cta{
+  margin-top:24px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--deep);color:#fff;
+  padding:16px;border-radius:10px;
+  font-size:15px;font-weight:600;
+}
+
+/* ══════════════════════════════════
+   HERO
+══════════════════════════════════ */
+#hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://bethelpools.co.za/assets/images/Gallery/gallery 6.jpg') center/cover no-repeat;
+  animation:heroZoom 18s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(6,19,31,.95) 0%,
+    rgba(6,19,31,.6) 50%,
+    rgba(6,19,31,.25) 100%
+  );
+}
+.hero-overlay::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:120px;
+  background:linear-gradient(to top right, var(--deep) 49%, transparent 51%);
+}
+
+.hero-inner{
+  position:relative;z-index:2;
+  padding:0 6% 64px;
+  width:100%;
+}
+.hero-copy{max-width:680px}
+
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,168,204,.18);border:1px solid rgba(0,168,204,.35);
+  border-radius:30px;padding:6px 16px;
+  font-size:10.5px;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:var(--aqua);margin-bottom:16px;
+}
+.hero-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sky);flex-shrink:0}
+
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,8vw,80px);
+  font-weight:900;line-height:1.05;color:#fff;
+  margin-bottom:16px;
+}
+.hero-h1 em{
+  display:block;font-style:italic;font-weight:500;
+  background:linear-gradient(110deg,var(--sky),var(--aqua));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-sub{
+  font-size:15px;font-weight:300;color:rgba(255,255,255,.6);
+  line-height:1.8;max-width:480px;margin-bottom:28px;
+}
+
+/* Hero stats — horizontal below copy on mobile */
+.hero-stats-h{
+  display:flex;gap:0;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:12px;
+  margin-bottom:28px;overflow:hidden;
+}
+.hstat{
+  flex:1;padding:14px 10px;text-align:center;
+  border-right:1px solid rgba(255,255,255,.1);
+}
+.hstat:last-child{border-right:none}
+.hstat-n{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;color:#fff;line-height:1;
+}
+.hstat-l{font-size:9px;color:rgba(255,255,255,.4);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+  color:var(--deep);padding:14px 24px;border-radius:8px;
+  font-weight:700;font-size:14px;letter-spacing:.3px;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 6px 22px rgba(184,145,46,.35);
+  white-space:nowrap;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(184,145,46,.5)}
+.btn-outline{
+  border:1.5px solid rgba(255,255,255,.35);color:#fff;
+  padding:14px 24px;border-radius:8px;font-size:14px;
+  transition:border-color .2s,background .2s;
+  white-space:nowrap;
+}
+.btn-outline:hover{border-color:var(--sky);background:rgba(0,168,204,.1)}
+
+/* scroll indicator */
+.scroll-line{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding-bottom:16px;
+}
+.scroll-line span{
+  writing-mode:vertical-lr;font-size:8px;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(255,255,255,.25);
+}
+.scroll-line-bar{
+  width:1px;height:36px;
+  background:linear-gradient(to bottom,var(--sky),transparent);
+  animation:lineGrow 2s ease infinite;
+}
+@keyframes lineGrow{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ══════════════════════════════════
+   MARQUEE STRIP
+══════════════════════════════════ */
+.strip{
+  background:var(--azure);padding:13px 0;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+.marquee{
+  display:flex;gap:50px;white-space:nowrap;
+  animation:marquee 22s linear infinite;
+}
+.marquee-inner{display:flex;gap:50px;flex-shrink:0}
+.marquee-item{
+  font-size:11px;font-weight:600;letter-spacing:2.5px;
+  text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:12px;
+}
+.marquee-item::after{content:'✦';color:rgba(255,255,255,.4)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══════════════════════════════════
+   SECTION HELPERS
+══════════════════════════════════ */
+section{padding:80px 6%}
+.tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10px;font-weight:600;letter-spacing:4px;
+  text-transform:uppercase;color:var(--azure);margin-bottom:12px;
+}
+.tag::after{content:'';flex:1;height:1px;background:var(--azure);width:28px}
+.heading{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(24px,5vw,50px);font-weight:700;line-height:1.15;
+  color:var(--deep);
+}
+.heading em{font-style:italic;color:var(--azure)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+/* ══════════════════════════════════
+   ABOUT
+══════════════════════════════════ */
+#about{background:var(--white);padding-top:80px;padding-bottom:80px}
+.about-layout{
+  display:grid;grid-template-columns:55% 45%;
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(6,19,31,.12);
+}
+.about-photo{
+  position:relative;overflow:hidden;min-height:300px;
+}
+.about-photo img{width:100%;height:100%;object-fit:cover;transition:transform 8s ease}
+.about-photo:hover img{transform:scale(1.04)}
+.about-photo-badge{
+  position:absolute;top:20px;left:20px;
+  background:var(--deep);color:#fff;
+  padding:12px 16px;border-radius:10px;
+  border-left:4px solid var(--gold);
+}
+.about-photo-badge strong{
+  font-family:'Playfair Display',serif;font-size:30px;
+  font-weight:700;color:var(--gold);display:block;line-height:1;
+}
+.about-photo-badge span{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase}
+
+.about-content{
+  background:var(--deep);padding:48px 40px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.about-content .tag{color:var(--aqua)}
+.about-content .tag::after{background:var(--aqua)}
+.about-content .heading{color:#fff}
+.about-content .heading em{color:var(--aqua)}
+.about-content p{
+  font-size:14px;line-height:1.85;
+  color:rgba(255,255,255,.5);margin-top:16px;
+}
+.about-feats{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;
+}
+.feat{
+  background:rgba(255,255,255,.05);border:1px solid rgba(0,168,204,.15);
+  border-radius:10px;padding:14px;
+  transition:background .2s,border-color .2s;
+}
+.feat:hover{background:rgba(0,112,168,.15);border-color:rgba(0,168,204,.35)}
+.feat-icon{font-size:18px;margin-bottom:6px}
+.feat h4{font-size:12px;font-weight:600;color:#fff;margin-bottom:2px}
+.feat p{font-size:11px;color:rgba(255,255,255,.4);line-height:1.5}
+
+/* ══════════════════════════════════
+   SERVICES
+══════════════════════════════════ */
+#services{background:var(--off)}
+.svc-header{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  align-items:end;margin-bottom:48px;
+}
+.svc-header p{font-size:14.5px;color:var(--muted);line-height:1.8}
+
+.svc-list{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(0,112,168,.1);
+  border-radius:16px;overflow:hidden;
+}
+.svc-item{
+  background:var(--white);padding:26px 24px;position:relative;
+  transition:background .25s;cursor:default;
+}
+.svc-item:hover{background:var(--deep)}
+.svc-item:hover .svc-num{color:rgba(0,168,204,.2)}
+.svc-item:hover .svc-name{color:#fff}
+.svc-item:hover .svc-desc{color:rgba(255,255,255,.45)}
+.svc-num{
+  font-family:'Playfair Display',serif;
+  font-size:36px;font-weight:900;color:rgba(0,112,168,.08);
+  line-height:1;margin-bottom:10px;transition:color .25s;
+}
+.svc-icon{font-size:20px;margin-bottom:8px}
+.svc-name{font-size:13px;font-weight:600;color:var(--deep);margin-bottom:5px;transition:color .25s}
+.svc-desc{font-size:11.5px;color:var(--muted);line-height:1.6;transition:color .25s}
+
+/* ══════════════════════════════════
+   GALLERY
+══════════════════════════════════ */
+#gallery{background:var(--white)}
+.gal-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;flex-wrap:wrap;gap:16px}
+.gal-filters{display:flex;gap:8px;flex-wrap:wrap}
+.gf{
+  padding:8px 18px;border-radius:30px;
+  border:1.5px solid rgba(0,112,168,.2);
+  background:transparent;color:var(--muted);
+  font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;
+  cursor:pointer;transition:.2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.gf.on,.gf:hover{background:var(--azure);border-color:var(--azure);color:#fff}
+
+/* mosaic grid */
+.gal-mosaic{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-auto-rows:80px;gap:8px;
+}
+.gal-cell{
+  border-radius:10px;overflow:hidden;position:relative;cursor:pointer;
+}
+.gal-cell img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s;display:block;
+}
+.gal-cell:hover img{transform:scale(1.08)}
+.gal-cell::after{
+  content:'⊕';position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;color:#fff;
+  background:rgba(6,19,31,.5);opacity:0;transition:opacity .3s;
+}
+.gal-cell:hover::after{opacity:1}
+.gal-cell:nth-child(1){grid-column:span 5;grid-row:span 4}
+.gal-cell:nth-child(2){grid-column:span 4;grid-row:span 2}
+.gal-cell:nth-child(3){grid-column:span 3;grid-row:span 2}
+.gal-cell:nth-child(4){grid-column:span 4;grid-row:span 2}
+.gal-cell:nth-child(5){grid-column:span 3;grid-row:span 2}
+.gal-cell:nth-child(6){grid-column:span 4;grid-row:span 3}
+.gal-cell:nth-child(7){grid-column:span 3;grid-row:span 3}
+.gal-cell:nth-child(8){grid-column:span 5;grid-row:span 3}
+.gal-cell:nth-child(9){grid-column:span 3;grid-row:span 2}
+.gal-cell:nth-child(10){grid-column:span 4;grid-row:span 2}
+.gal-cell:nth-child(11){grid-column:span 5;grid-row:span 2}
+.gal-cell:nth-child(12){grid-column:span 4;grid-row:span 2}
+.gal-cell:nth-child(n+13){grid-column:span 3;grid-row:span 2}
+
+/* lightbox */
+.lb{display:none;position:fixed;inset:0;z-index:2000;background:rgba(6,19,31,.95);align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:90vw;max-height:82vh;border-radius:8px;object-fit:contain}
+.lb-x{position:absolute;top:16px;right:20px;font-size:32px;color:#fff;cursor:pointer;opacity:.6;transition:opacity .2s;line-height:1;padding:8px;-webkit-tap-highlight-color:transparent}
+.lb-x:hover{opacity:1}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:none;color:#fff;font-size:28px;padding:14px 16px;cursor:pointer;border-radius:8px;transition:background .2s;-webkit-tap-highlight-color:transparent}
+.lb-btn:hover{background:rgba(0,112,168,.4)}
+.lb-prev{left:12px}.lb-next{right:12px}
+
+/* ══════════════════════════════════
+   PROCESS
+══════════════════════════════════ */
+#process{background:var(--navy)}
+#process .tag{color:var(--sky)}
+#process .tag::after{background:var(--sky)}
+#process .heading{color:#fff}
+.proc-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  margin-top:48px;position:relative;
+}
+.proc-grid::before{
+  content:'';position:absolute;
+  top:56px;left:calc(12.5% + 20px);right:calc(12.5% + 20px);
+  height:2px;background:rgba(0,168,204,.2);z-index:0;
+}
+.pstep{
+  text-align:center;padding:0 16px;position:relative;z-index:1;
+}
+.pstep-num{
+  width:72px;height:72px;border-radius:50%;margin:0 auto 20px;
+  background:rgba(255,255,255,.05);
+  border:2px solid rgba(0,168,204,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:26px;font-weight:700;
+  color:var(--sky);transition:background .3s,border-color .3s;
+  box-shadow:0 0 0 8px var(--navy);
+}
+.pstep:hover .pstep-num{background:rgba(0,112,168,.3);border-color:var(--sky)}
+.pstep h3{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:8px}
+.pstep p{font-size:12px;color:rgba(255,255,255,.42);line-height:1.7}
+
+/* ══════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════ */
+#testimonials{background:var(--off);overflow:hidden}
+.rev-track{
+  display:flex;gap:16px;margin-top:44px;
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:20px;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.rev-track::-webkit-scrollbar{display:none}
+.rev-card{
+  flex:0 0 min(320px, 82vw);scroll-snap-align:start;
+  background:#fff;border:1px solid rgba(0,112,168,.1);
+  border-radius:16px;padding:26px;
+  transition:box-shadow .2s,transform .2s;
+}
+.rev-card:hover{box-shadow:0 16px 48px rgba(0,112,168,.12);transform:translateY(-3px)}
+.rev-stars{color:var(--gold-lt);font-size:14px;letter-spacing:2px;margin-bottom:14px}
+.rev-q{
+  font-size:13.5px;line-height:1.8;color:var(--muted);
+  font-style:italic;margin-bottom:20px;
+  border-left:3px solid var(--sky);padding-left:12px;
+}
+.rev-who{display:flex;align-items:center;gap:12px}
+.rev-av{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--azure),var(--sky));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;font-size:14px;
+}
+.rev-name{font-weight:600;font-size:13px;color:var(--deep)}
+.rev-loc{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* Scroll dots indicator */
+.rev-dots{display:none;justify-content:center;gap:6px;margin-top:16px}
+.rev-dot{width:6px;height:6px;border-radius:50%;background:rgba(0,112,168,.2);transition:background .2s,width .2s;border:none;cursor:pointer;padding:0}
+.rev-dot.active{background:var(--azure);width:20px;border-radius:3px}
+
+/* ══════════════════════════════════
+   START PROJECT / QUOTE
+══════════════════════════════════ */
+#start{background:var(--deep);padding:80px 6%}
+.start-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;
+}
+.start-left .heading{color:#fff}
+.start-left .heading em{color:var(--aqua)}
+.start-left > p{
+  font-size:14.5px;color:rgba(255,255,255,.5);line-height:1.85;
+  margin-top:14px;max-width:400px;
+}
+.start-reasons{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.reason{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px;border-radius:10px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(0,168,204,.1);
+}
+.reason-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--sky);flex-shrink:0;margin-top:5px;
+}
+.reason p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.6}
+.reason strong{color:#fff}
+
+/* form */
+.start-form{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:36px;
+}
+.start-form h3{
+  font-family:'Playfair Display',serif;
+  font-size:21px;font-weight:700;color:#fff;
+  margin-bottom:22px;padding-bottom:18px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.fgrp{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fgrp label{font-size:10px;font-weight:600;color:rgba(255,255,255,.45);letter-spacing:1.5px;text-transform:uppercase}
+.fgrp input,.fgrp select,.fgrp textarea{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:8px;padding:12px 14px;
+  color:#fff;font-family:'DM Sans',sans-serif;font-size:15px;
+  outline:none;transition:border-color .2s;
+  -webkit-appearance:none;appearance:none;
+  width:100%;
+}
+.fgrp input::placeholder,.fgrp textarea::placeholder{color:rgba(255,255,255,.25)}
+.fgrp input:focus,.fgrp select:focus,.fgrp textarea:focus{border-color:var(--sky)}
+.fgrp select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23ffffff60' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.fgrp select option{background:var(--navy);color:#fff}
+.fgrp textarea{resize:vertical;min-height:88px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-submit{
+  width:100%;padding:16px;border-radius:8px;border:none;
+  margin-top:8px;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+  color:var(--deep);font-weight:700;font-size:15px;
+  letter-spacing:.5px;font-family:'DM Sans',sans-serif;
+  transition:transform .2s,box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(184,145,46,.4)}
+.form-ok{display:none;text-align:center;padding:24px;color:#fff;font-family:'Playfair Display',serif;font-size:18px}
+
+/* ══════════════════════════════════
+   CONTACT + MAP
+══════════════════════════════════ */
+#contact{background:var(--off);padding:80px 6%}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;margin-top:44px;align-items:start}
+.c-cards{display:flex;flex-direction:column;gap:12px}
+.c-card{
+  background:#fff;border-radius:12px;padding:20px 22px;
+  display:flex;align-items:flex-start;gap:14px;
+  border:1px solid rgba(0,112,168,.08);
+  transition:border-color .2s,transform .2s;
+}
+.c-card:hover{border-color:var(--sky);transform:translateX(4px)}
+.c-card-icon{
+  width:42px;height:42px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--azure),var(--sky));
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+}
+.c-card-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.c-card-val{font-size:14px;font-weight:500;color:var(--text)}
+.c-card-val a{color:var(--azure)}
+
+.hrs-table{width:100%;border-collapse:collapse;margin-top:4px}
+.hrs-table td{padding:5px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:13px}
+.hrs-table td:last-child{text-align:right;color:var(--azure);font-weight:600}
+
+.wa-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#25D366;color:#fff;padding:13px 24px;border-radius:8px;
+  font-weight:600;font-size:14px;margin-top:10px;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 5px 18px rgba(37,211,102,.28);
+}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.42)}
+
+.map-panel{
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.1);
+}
+.map-panel iframe{width:100%;height:380px;border:0;display:block}
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+footer{
+  background:var(--deep);padding:60px 6% 24px;
+  color:rgba(255,255,255,.4);
+}
+.foot-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;padding-bottom:40px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.foot-brand-logo{
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+}
+.foot-logo-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:linear-gradient(135deg,var(--azure),var(--sky));
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.foot-logo-name{
+  font-family:'Playfair Display',serif;font-size:14px;
+  font-weight:700;color:#fff;
+}
+.foot-logo-name span{color:var(--aqua)}
+.foot-brand p{font-size:12.5px;line-height:1.8;max-width:240px}
+footer h4{
+  color:#fff;font-size:10px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;
+}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+footer ul a{color:rgba(255,255,255,.4);font-size:13px;transition:color .2s}
+footer ul a:hover{color:var(--sky)}
+.foot-bot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:22px;font-size:11px;flex-wrap:wrap;gap:8px;
+}
+.foot-bot a{color:var(--sky)}
+
+/* scroll to top */
+#stt{
+  position:fixed;bottom:24px;right:20px;z-index:800;
+  width:44px;height:44px;border-radius:50%;border:none;
+  background:var(--azure);color:#fff;font-size:16px;
+  cursor:pointer;display:none;align-items:center;justify-content:center;
+  box-shadow:0 5px 20px rgba(0,112,168,.45);transition:transform .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+#stt.show{display:flex}
+#stt:hover{transform:translateY(-2px)}
+
+/* ══════════════════════════════════
+   RESPONSIVE — TABLET (≤1024px)
+══════════════════════════════════ */
+@media(max-width:1024px){
+  .nav-links{display:none}
+  .ham{display:flex}
+  .nav-cta{display:none}
+
+  .about-layout{grid-template-columns:50% 50%}
+  .svc-list{grid-template-columns:repeat(2,1fr)}
+  .proc-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .proc-grid::before{display:none}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+
+/* ══════════════════════════════════
+   RESPONSIVE — MOBILE (≤768px)
+══════════════════════════════════ */
+@media(max-width:768px){
+  /* nav */
+  #nav{height:60px}
+  .nav-drawer{top:60px}
+  .topbar{justify-content:center;gap:12px;padding:8px 4%}
+  .topbar a{font-size:11px}
+
+  /* hero */
+  #hero{min-height:100svh}
+  .hero-inner{padding:0 5% 56px}
+  .hero-sub{font-size:14px}
+  .hero-actions{gap:10px}
+  .btn-primary,.btn-outline{padding:13px 20px;font-size:13.5px}
+
+  /* about */
+  .about-layout{grid-template-columns:1fr}
+  .about-photo{height:260px;min-height:unset}
+  .about-content{padding:36px 28px}
+  .about-feats{grid-template-columns:1fr 1fr}
+
+  /* services */
+  .svc-header{grid-template-columns:1fr;gap:16px;margin-bottom:32px}
+  .svc-list{grid-template-columns:repeat(2,1fr)}
+
+  /* gallery */
+  .gal-mosaic{
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:90px;
+  }
+  .gal-cell:nth-child(1){grid-column:span 2;grid-row:span 3}
+  .gal-cell:nth-child(2){grid-column:span 2;grid-row:span 2}
+  .gal-cell:nth-child(3){grid-column:span 2;grid-row:span 2}
+  .gal-cell:nth-child(4){grid-column:span 2;grid-row:span 2}
+  .gal-cell:nth-child(5){grid-column:span 1;grid-row:span 2}
+  .gal-cell:nth-child(6){grid-column:span 2;grid-row:span 2}
+  .gal-cell:nth-child(7){grid-column:span 1;grid-row:span 2}
+  .gal-cell:nth-child(8){grid-column:span 2;grid-row:span 2}
+  .gal-cell:nth-child(9){grid-column:span 2;grid-row:span 2}
+  .gal-cell:nth-child(10){grid-column:span 2;grid-row:span 2}
+  .gal-cell:nth-child(11){grid-column:span 2;grid-row:span 2}
+  .gal-cell:nth-child(12){grid-column:span 2;grid-row:span 2}
+  .gal-cell:nth-child(n+13){grid-column:span 2;grid-row:span 2}
+
+  /* process */
+  .proc-grid{grid-template-columns:1fr 1fr;gap:28px}
+
+  /* testimonials */
+  .rev-dots{display:flex}
+
+  /* start/quote */
+  .start-inner{grid-template-columns:1fr;gap:40px}
+  .start-form{padding:28px 22px}
+  .frow{grid-template-columns:1fr 1fr}
+
+  /* contact */
+  .contact-grid{grid-template-columns:1fr;gap:32px}
+  .map-panel iframe{height:300px}
+
+  /* footer */
+  .foot-top{grid-template-columns:1fr 1fr;gap:28px}
+}
+
+/* ══════════════════════════════════
+   RESPONSIVE — SMALL MOBILE (≤480px)
+══════════════════════════════════ */
+@media(max-width:480px){
+  section{padding:60px 5%}
+  #about{padding-top:60px;padding-bottom:60px}
+  #start,#contact{padding:60px 5%}
+  footer{padding:48px 5% 20px}
+
+  .topbar{display:none}
+  .hero-pill{font-size:9.5px;letter-spacing:2.5px}
+  .hero-h1{font-size:32px}
+  .hero-stats-h{display:none}
+  .hero-actions{flex-direction:column;width:100%}
+  .btn-primary,.btn-outline{
+    width:100%;text-align:center;
+    justify-content:center;display:flex;
+    padding:15px 20px;
+  }
+
+  .about-content{padding:28px 20px}
+  .about-feats{grid-template-columns:1fr 1fr}
+
+  .svc-list{grid-template-columns:1fr}
+
+  .gal-mosaic{
+    grid-template-columns:1fr 1fr;
+    grid-auto-rows:120px;
+  }
+  .gal-cell:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .gal-cell:nth-child(n+2){grid-column:span 1;grid-row:span 1}
+  .gal-filters{gap:6px}
+  .gf{padding:7px 14px;font-size:12px}
+
+  .proc-grid{grid-template-columns:1fr;gap:24px}
+  .pstep-num{width:60px;height:60px;font-size:22px}
+
+  .start-form{padding:22px 16px;border-radius:14px}
+  .frow{grid-template-columns:1fr}
+  .fgrp input,.fgrp select,.fgrp textarea{font-size:16px}/* Prevent iOS zoom */
+
+  .foot-top{grid-template-columns:1fr;gap:24px}
+  .foot-bot{flex-direction:column;text-align:center}
+
+  .wa-btn{width:100%;justify-content:center}
+
+  .lb-btn{font-size:22px;padding:12px 14px}
+  .lb-prev{left:6px}
+  .lb-next{right:6px}
+
+  #stt{bottom:16px;right:14px;width:40px;height:40px;font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<div class="topbar">
+  <a href="tel:+27678045518"><span>📞</span>+27 67 804 5518</a>
+  <a href="https://wa.me/27678045518" target="_blank"><span>💬</span>WhatsApp Us</a>
+  <a href="#contact"><span>📍</span>North End, Port Elizabeth</a>
+</div>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <div class="logo-block">
+    <div class="logo-icon">🏊</div>
+    <div>
+      <div class="logo-text-top">BETHEL <b>POOLS</b></div>
+      <div class="logo-text-sub">Est. 2018 · Port Elizabeth</div>
+    </div>
+  </div>
+
+  <!-- Desktop nav links -->
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <a href="#start" class="nav-cta">
+    Start Your Project
+    <div class="arrow">→</div>
+  </a>
+
+  <button class="ham" id="ham" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile drawer -->
+<nav class="nav-drawer" id="navDrawer">
+  <li><a href="#about" onclick="closeNav()">About</a></li>
+  <li><a href="#services" onclick="closeNav()">Services</a></li>
+  <li><a href="#gallery" onclick="closeNav()">Gallery</a></li>
+  <li><a href="#process" onclick="closeNav()">Process</a></li>
+  <li><a href="#testimonials" onclick="closeNav()">Reviews</a></li>
+  <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+  <a href="#start" class="drawer-cta" onclick="closeNav()">Start Your Project →</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-pill">Swimming &amp; Building Pools</div>
+      <h1 class="hero-h1">
+        Build Your
+        <em>Dream Pool</em>
+        in Port Elizabeth
+      </h1>
+      <p class="hero-sub">Eastern Cape's trusted pool specialists since 2018 — designing, constructing and maintaining world-class pools for homes across Gqeberha.</p>
+
+      <!-- Stats inside hero copy on mobile -->
+      <div class="hero-stats-h">
+        <div class="hstat">
+          <div class="hstat-n">2018</div>
+          <div class="hstat-l">Founded</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-n">100+</div>
+          <div class="hstat-l">Pools Built</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-n">12</div>
+          <div class="hstat-l">Services</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#start"   class="btn-primary">Begin Your Project →</a>
+        <a href="#gallery" class="btn-outline">View Our Work</a>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-line" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line-bar"></div>
+  </a>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="strip">
+  <div class="marquee">
+    <div class="marquee-inner">
+      <div class="marquee-item">Pool Construction</div>
+      <div class="marquee-item">Fiberglass Installation</div>
+      <div class="marquee-item">Chip Tile Tiling</div>
+      <div class="marquee-item">Pool Repairs</div>
+      <div class="marquee-item">Water Treatment</div>
+      <div class="marquee-item">Marbelite Finish</div>
+      <div class="marquee-item">Paving</div>
+      <div class="marquee-item">Pump Restoration</div>
+    </div>
+    <div class="marquee-inner" aria-hidden="true">
+      <div class="marquee-item">Pool Construction</div>
+      <div class="marquee-item">Fiberglass Installation</div>
+      <div class="marquee-item">Chip Tile Tiling</div>
+      <div class="marquee-item">Pool Repairs</div>
+      <div class="marquee-item">Water Treatment</div>
+      <div class="marquee-item">Marbelite Finish</div>
+      <div class="marquee-item">Paving</div>
+      <div class="marquee-item">Pump Restoration</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-layout rv">
+    <div class="about-photo">
+      <img src="https://bethelpools.co.za/assets/images/Gallery/gallery 14.jpg" alt="Bethel Pools project">
+      <div class="about-photo-badge">
+        <strong>6+</strong>
+        <span>Years of Excellence</span>
+      </div>
+    </div>
+    <div class="about-content">
+      <span class="tag">Who We Are</span>
+      <h2 class="heading">Built on <em>Craftsmanship</em> &amp; Trust</h2>
+      <p>Bethel Perfect Swimming &amp; Building Pools has been Port Elizabeth's trusted pool specialist since 2018. We design, construct and maintain world-class pools for homes across the Eastern Cape — delivering luxury without compromise.</p>
+      <p>Every project reflects our commitment to quality. We listen to your vision, work within fair and transparent budgets, and deliver results that leave clients genuinely proud.</p>
+      <div class="about-feats">
+        <div class="feat"><div class="feat-icon">🔨</div><h4>Craftsmanship</h4><p>Precision and pride in every detail.</p></div>
+        <div class="feat"><div class="feat-icon">🤝</div><h4>Integrity</h4><p>Honest and transparent always.</p></div>
+        <div class="feat"><div class="feat-icon">💡</div><h4>Innovation</h4><p>Modern methods, creative ideas.</p></div>
+        <div class="feat"><div class="feat-icon">🎯</div><h4>Client First</h4><p>Your dream, delivered exactly right.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="svc-header">
+    <div>
+      <span class="tag">What We Offer</span>
+      <h2 class="heading">Full-Spectrum <em>Pool Services</em></h2>
+    </div>
+    <p>From breaking ground on a brand-new build to keeping your water crystal-clear — we handle every aspect of your pool's lifetime.</p>
+  </div>
+  <div class="svc-list">
+    <div class="svc-item rv">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">🏗️</div>
+      <div class="svc-name">Build Pools from Scratch</div>
+      <div class="svc-desc">Complete construction tailored to your space, style and lifestyle.</div>
+    </div>
+    <div class="svc-item rv" style="transition-delay:.04s">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">🛡️</div>
+      <div class="svc-name">Shell / Fiberglass Installation</div>
+      <div class="svc-desc">Durable, long-lasting fiberglass shells installed with expert precision.</div>
+    </div>
+    <div class="svc-item rv" style="transition-delay:.08s">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">🎨</div>
+      <div class="svc-name">Chip Tile Tiling</div>
+      <div class="svc-desc">Professional decorative tiling to elevate your pool's visual appeal.</div>
+    </div>
+    <div class="svc-item rv" style="transition-delay:.12s">
+      <div class="svc-num">04</div>
+      <div class="svc-icon">🔄</div>
+      <div class="svc-name">In-Ground Re-Fiberglassing</div>
+      <div class="svc-desc">Renew worn fiberglass pools for fresh performance and aesthetics.</div>
+    </div>
+    <div class="svc-item rv" style="transition-delay:.16s">
+      <div class="svc-num">05</div>
+      <div class="svc-icon">🔧</div>
+      <div class="svc-name">Pool Repairs</div>
+      <div class="svc-desc">Cracks, leaks, pumps, structural issues — fixed reliably.</div>
+    </div>
+    <div class="svc-item rv" style="transition-delay:.20s">
+      <div class="svc-num">06</div>
+      <div class="svc-icon">🧹</div>
+      <div class="svc-name">Pool Cleaning</div>
+      <div class="svc-desc">Crystal-clear water via regular and deep-clean services.</div>
+    </div>
+    <div class="svc-item rv" style="transition-delay:.24s">
+      <div class="svc-num">07</div>
+      <div class="svc-icon">💧</div>
+      <div class="svc-name">Water Treatment</div>
+      <div class="svc-desc">Chemical balancing for that perfect sparkling blue result.</div>
+    </div>
+    <div class="svc-item rv" style="transition-delay:.28s">
+      <div class="svc-num">08</div>
+      <div class="svc-icon">🔩</div>
+      <div class="svc-name">Regrouting</div>
+      <div class="svc-desc">Professional regrouting to prevent water damage and leaks.</div>
+    </div>
+    <div class="svc-item rv" style="transition-delay:.32s">
+      <div class="svc-num">09</div>
+      <div class="svc-icon">✨</div>
+      <div class="svc-name">Marbelite Application</div>
+      <div class="svc-desc">Beautiful finishes that bring life and lustre to pool walls.</div>
+    </div>
+    <div class="svc-item rv" style="transition-delay:.36s">
+      <div class="svc-num">10</div>
+      <div class="svc-icon">🧱</div>
+      <div class="svc-name">Paving</div>
+      <div class="svc-desc">Elegant, durable paving to transform your pool surrounds.</div>
+    </div>
+    <div class="svc-item rv" style="transition-delay:.40s">
+      <div class="svc-num">11</div>
+      <div class="svc-icon">⚙️</div>
+      <div class="svc-name">Pump &amp; Filter Restoration</div>
+      <div class="svc-desc">Restore your circulation system for smooth, effective performance.</div>
+    </div>
+    <div class="svc-item rv" style="transition-delay:.44s">
+      <div class="svc-num">12</div>
+      <div class="svc-icon">🔵</div>
+      <div class="svc-name">Filter Sand Replacement</div>
+      <div class="svc-desc">Fresh sand for water clarity, hygiene and optimal flow.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="gal-top">
+    <div>
+      <span class="tag">Our Projects</span>
+      <h2 class="heading">Built With <em>Pride</em></h2>
+    </div>
+    <div class="gal-filters">
+      <button class="gf on"  onclick="filterGal('all',this)">All Work</button>
+      <button class="gf"     onclick="filterGal('build',this)">New Builds</button>
+      <button class="gf"     onclick="filterGal('reno',this)">Renovations</button>
+      <button class="gf"     onclick="filterGal('tile',this)">Tiling</button>
+    </div>
+  </div>
+  <div class="gal-mosaic" id="galGrid"></div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section id="process">
+  <span class="tag">How It Works</span>
+  <h2 class="heading" style="color:#fff">From Vision to <em>Reality</em></h2>
+  <div class="proc-grid">
+    <div class="pstep rv">
+      <div class="pstep-num">1</div>
+      <h3>Consultation</h3>
+      <p>Discuss your vision, property and budget — zero obligation, complete transparency.</p>
+    </div>
+    <div class="pstep rv" style="transition-delay:.1s">
+      <div class="pstep-num">2</div>
+      <h3>Custom Quote</h3>
+      <p>A detailed, itemised quotation — no hidden costs, no surprises.</p>
+    </div>
+    <div class="pstep rv" style="transition-delay:.2s">
+      <div class="pstep-num">3</div>
+      <h3>Construction</h3>
+      <p>Skilled team, precise work, with regular progress updates along the way.</p>
+    </div>
+    <div class="pstep rv" style="transition-delay:.3s">
+      <div class="pstep-num">4</div>
+      <h3>Handover</h3>
+      <p>Your dream pool, ready to enjoy. We walk you through everything on the day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <span class="tag">Client Reviews</span>
+  <h2 class="heading">What Our Clients <em>Say</em></h2>
+  <div class="rev-track" id="revTrack">
+    <div class="rev-card rv">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-q">"Bethel built our pool in Summerstrand and we couldn't be happier. The quality is exceptional — completed on time and every neighbour asks who built it!"</p>
+      <div class="rev-who"><div class="rev-av">N</div><div><div class="rev-name">Noluthando M.</div><div class="rev-loc">Summerstrand, Port Elizabeth</div></div></div>
+    </div>
+    <div class="rev-card rv" style="transition-delay:.1s">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-q">"Fair prices, excellent craftsmanship, a team that genuinely cares. They re-fiberglassed our pool and it looks brand new. Highly recommend!"</p>
+      <div class="rev-who"><div class="rev-av">J</div><div><div class="rev-name">Johan van der Berg</div><div class="rev-loc">Walmer, Port Elizabeth</div></div></div>
+    </div>
+    <div class="rev-card rv" style="transition-delay:.2s">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-q">"Professional from start to finish. Tiling, paving, repairs — everything looks stunning. Bethel is the only pool company I'll ever call."</p>
+      <div class="rev-who"><div class="rev-av">A</div><div><div class="rev-name">Ayanda Nkosi</div><div class="rev-loc">Kabega Park, Port Elizabeth</div></div></div>
+    </div>
+    <div class="rev-card rv" style="transition-delay:.3s">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-q">"We had cracks in our pool for years. Bethel fixed everything, retiled and it's like a brand new pool now. Their team is professional and efficient."</p>
+      <div class="rev-who"><div class="rev-av">S</div><div><div class="rev-name">Sibongile T.</div><div class="rev-loc">Greenacres, Port Elizabeth</div></div></div>
+    </div>
+    <div class="rev-card rv" style="transition-delay:.4s">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-q">"From day one Bethel was communicative, punctual and skilled. Our new fiberglass pool is perfect and exactly what we wanted. Cannot recommend enough."</p>
+      <div class="rev-who"><div class="rev-av">M</div><div><div class="rev-name">Michael B.</div><div class="rev-loc">Newton Park, Port Elizabeth</div></div></div>
+    </div>
+  </div>
+  <div class="rev-dots" id="revDots"></div>
+</section>
+
+<!-- ── START PROJECT ── -->
+<section id="start">
+  <div class="start-inner">
+    <div class="start-left">
+      <span class="tag" style="color:var(--aqua);--azure:var(--aqua)">Let's Get Started</span>
+      <h2 class="heading">Begin Your <em>Pool Project</em> Today</h2>
+      <p>Send us your details and we'll get back to you with a free, no-obligation quote tailored to your property.</p>
+      <div class="start-reasons">
+        <div class="reason">
+          <div class="reason-dot"></div>
+          <p><strong>Free consultation</strong> — zero obligation, just honest expert advice.</p>
+        </div>
+        <div class="reason">
+          <div class="reason-dot"></div>
+          <p><strong>Transparent pricing</strong> — detailed, itemised quotes with no hidden fees.</p>
+        </div>
+        <div class="reason">
+          <div class="reason-dot"></div>
+          <p><strong>Local expertise</strong> — we know Port Elizabeth's soil, climate and regulations.</p>
+        </div>
+        <div class="reason">
+          <div class="reason-dot"></div>
+          <p><strong>Fast response</strong> — we aim to reply within one business day.</p>
+        </div>
+      </div>
+    </div>
+    <div class="start-form rv">
+      <h3>Request Your Free Quote</h3>
+      <div class="frow">
+        <div class="fgrp"><label>Full Name</label><input id="qN" type="text" placeholder="e.g. Sipho Dlamini" autocomplete="name"></div>
+        <div class="fgrp"><label>Phone Number</label><input id="qP" type="tel" placeholder="+27 6x xxx xxxx" autocomplete="tel"></div>
+      </div>
+      <div class="fgrp"><label>Email Address</label><input id="qE" type="email" placeholder="your@email.com" autocomplete="email"></div>
+      <div class="fgrp">
+        <label>Service Required</label>
+        <select id="qS">
+          <option value="">— Select a service —</option>
+          <option>Build Pool from Scratch</option>
+          <option>Shell / Fiberglass Installation</option>
+          <option>Chip Tile Tiling</option>
+          <option>In-Ground Re-Fiberglassing</option>
+          <option>Pool Repairs</option>
+          <option>Pool Cleaning</option>
+          <option>Water Treatment</option>
+          <option>Regrouting</option>
+          <option>Marbelite Application</option>
+          <option>Paving</option>
+          <option>Pump &amp; Filter Restoration</option>
+          <option>Filter Sand Replacement</option>
+        </select>
+      </div>
+      <div class="fgrp">
+        <label>Project Details</label>
+        <textarea id="qM" placeholder="Pool size, location, timeline, any other specifics…"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send Quote Request →</button>
+      <div class="form-ok" id="qOk">✅ Sent! We'll be in touch shortly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <span class="tag">Find Us</span>
+  <h2 class="heading">Get In <em>Touch</em></h2>
+  <div class="contact-grid">
+    <div class="c-cards">
+      <div class="c-card">
+        <div class="c-card-icon">📍</div>
+        <div>
+          <div class="c-card-label">Address</div>
+          <div class="c-card-val">8 Lavinia Street, North End,<br>Port Elizabeth 6000, Eastern Cape</div>
+        </div>
+      </div>
+      <div class="c-card">
+        <div class="c-card-icon">📞</div>
+        <div>
+          <div class="c-card-label">Phone</div>
+          <div class="c-card-val"><a href="tel:+27678045518">+27 67 804 5518</a></div>
+        </div>
+      </div>
+      <div class="c-card">
+        <div class="c-card-icon">🕐</div>
+        <div>
+          <div class="c-card-label">Working Hours</div>
+          <table class="hrs-table">
+            <tr><td>Monday – Friday</td><td>08:00 – 17:00</td></tr>
+            <tr><td>Saturday</td><td>Closed</td></tr>
+            <tr><td>Sunday</td><td>Closed</td></tr>
+            <tr><td>Public Holidays</td><td>Closed</td></tr>
+          </table>
+        </div>
+      </div>
+      <a href="https://wa.me/27678045518" target="_blank" class="wa-btn">💬 Chat on WhatsApp</a>
+    </div>
+    <div class="map-panel rv">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3308.5!2d25.6022!3d-33.9553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDU3JzE5LjEiUyAyNcKwMzYnMDcuOSJF!5e0!3m2!1sen!2sza!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bethel Pools location"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <div class="foot-brand-logo">
+        <div class="foot-logo-icon">🏊</div>
+        <div class="foot-logo-name">BETHEL <span>POOLS</span></div>
+      </div>
+      <p>Building luxury swimming pools across Port Elizabeth and the Eastern Cape. Quality, Craftsmanship, Integrity — since 2018.</p>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#start">Start a Project</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Build a Pool</a></li>
+        <li><a href="#services">Fiberglass</a></li>
+        <li><a href="#services">Tiling</a></li>
+        <li><a href="#services">Repairs</a></li>
+        <li><a href="#services">Cleaning</a></li>
+        <li><a href="#services">Paving</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+27678045518">+27 67 804 5518</a></li>
+        <li><a href="https://wa.me/27678045518">WhatsApp Us</a></li>
+        <li><a href="#contact">8 Lavinia Street</a></li>
+        <li><a href="#contact">North End, PE 6000</a></li>
+        <li><a href="#contact">Mon–Fri: 08:00–17:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2025 Bethel Perfect Swimming &amp; Building Pools. All rights reserved.</span>
+    <span>Port Elizabeth, Eastern Cape, South Africa</span>
+  </div>
+</footer>
+
+<!-- lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <span class="lb-x" onclick="closeLb()" aria-label="Close">×</span>
+  <button class="lb-btn lb-prev" onclick="lbNav(-1)" aria-label="Previous">‹</button>
+  <img id="lbImg" src="" alt="Pool project">
+  <button class="lb-btn lb-next" onclick="lbNav(1)" aria-label="Next">›</button>
+</div>
+
+<button id="stt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+/* ── GALLERY ── */
+const IMGS=[
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 1.jpg',  cat:'build'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 2.jpg',  cat:'tile'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 3.jpg',  cat:'build'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 4.jpg',  cat:'reno'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 5.jpg',  cat:'tile'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 6.jpg',  cat:'build'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 7.jpg',  cat:'reno'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 8.jpg',  cat:'build'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 9.jpg',  cat:'tile'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 10.jpg', cat:'reno'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 11.jpg', cat:'build'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 12.jpg', cat:'tile'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 13.jpg', cat:'reno'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 14.jpg', cat:'build'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 15.jpg', cat:'tile'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 16.jpg', cat:'reno'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 17.jpg', cat:'build'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 18.jpg', cat:'tile'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 19.jpg', cat:'reno'},
+  {src:'https://bethelpools.co.za/assets/images/Gallery/gallery 20.jpg', cat:'build'},
+];
+let filtered=[...IMGS];
+let lbIdx=0;
+
+function buildGal(cat){
+  filtered=cat==='all'?IMGS:IMGS.filter(i=>i.cat===cat);
+  document.getElementById('galGrid').innerHTML=
+    filtered.map((img,i)=>
+      `<div class="gal-cell" onclick="openLb(${i})">
+        <img src="${img.src}" alt="Pool project" loading="lazy">
+       </div>`
+    ).join('');
+}
+function filterGal(cat,btn){
+  document.querySelectorAll('.gf').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  buildGal(cat);
+}
+buildGal('all');
+
+/* ── LIGHTBOX ── */
+function openLb(i){
+  lbIdx=i;
+  document.getElementById('lbImg').src=filtered[i].src;
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLb(){
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow='';
+}
+function lbNav(d){
+  lbIdx=(lbIdx+d+filtered.length)%filtered.length;
+  document.getElementById('lbImg').src=filtered[lbIdx].src;
+}
+document.getElementById('lb').addEventListener('click',e=>{if(e.target===e.currentTarget)closeLb()});
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lb').classList.contains('open'))return;
+  if(e.key==='ArrowRight')lbNav(1);
+  if(e.key==='ArrowLeft') lbNav(-1);
+  if(e.key==='Escape')    closeLb();
+});
+
+/* ── TOUCH SWIPE for lightbox ── */
+let touchStartX=0;
+document.getElementById('lb').addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX},{passive:true});
+document.getElementById('lb').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  if(Math.abs(dx)>50)lbNav(dx<0?1:-1);
+});
+
+/* ── SCROLL REVEAL ── */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ── SCROLL TO TOP ── */
+const stt=document.getElementById('stt');
+window.addEventListener('scroll',()=>{
+  stt.classList.toggle('show',scrollY>400);
+});
+
+/* ── NAV TOGGLE ── */
+let navOpen=false;
+function toggleNav(){
+  navOpen=!navOpen;
+  document.getElementById('navDrawer').classList.toggle('open',navOpen);
+  document.getElementById('ham').classList.toggle('active',navOpen);
+  document.body.style.overflow=navOpen?'hidden':'';
+}
+function closeNav(){
+  navOpen=false;
+  document.getElementById('navDrawer').classList.remove('open');
+  document.getElementById('ham').classList.remove('active');
+  document.body.style.overflow='';
+}
+
+/* ── TESTIMONIAL DOTS (mobile) ── */
+(function(){
+  const track=document.getElementById('revTrack');
+  const dotsEl=document.getElementById('revDots');
+  const cards=track.querySelectorAll('.rev-card');
+  cards.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.className='rev-dot'+(i===0?' active':'');
+    b.setAttribute('aria-label','Go to review '+(i+1));
+    b.onclick=()=>track.scrollTo({left:track.offsetWidth*i*0.88,behavior:'smooth'});
+    dotsEl.appendChild(b);
+  });
+  track.addEventListener('scroll',()=>{
+    const idx=Math.round(track.scrollLeft/track.scrollWidth*cards.length);
+    dotsEl.querySelectorAll('.rev-dot').forEach((d,i)=>d.classList.toggle('active',i===idx));
+  },{passive:true});
+})();
+
+/* ── FORM → WHATSAPP ── */
+function submitForm(){
+  const n=document.getElementById('qN').value.trim();
+  const p=document.getElementById('qP').value.trim();
+  if(!n||!p){alert('Please enter your name and phone number.');return}
+  const s=document.getElementById('qS').value;
+  const m=document.getElementById('qM').value;
+  const txt=encodeURIComponent(`Hi Bethel Pools!\n\nName: ${n}\nPhone: ${p}\nService: ${s||'Not specified'}\nDetails: ${m||'None'}`);
+  window.open(`https://wa.me/27678045518?text=${txt}`,'_blank');
+  document.getElementById('qOk').style.display='block';
+}
+</script>
+</body>
+</html>
